@@ -1,0 +1,153 @@
+{
+  "name": "Log chat - jardamajer.cz",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1bpB_na1MigwVjwBiRkswu-NkWDkzHtnsiX1-kQ_s_Xk",
+          "mode": "list",
+          "cachedResultName": "Log WP-CHAT jardamajer.cz",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bpB_na1MigwVjwBiRkswu-NkWDkzHtnsiX1-kQ_s_Xk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Konverzace",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bpB_na1MigwVjwBiRkswu-NkWDkzHtnsiX1-kQ_s_Xk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Otázka": "={{ $json.uzivatel_psal }}",
+            "Odpověď": "={{ $json.ai_odpovedela }}",
+            "Session ID": "={{ $json.session }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Otázka",
+              "displayName": "Otázka",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Odpověď",
+              "displayName": "Odpověď",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Session ID",
+              "displayName": "Session ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "name": "Append to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -112,
+        -32
+      ],
+      "id": "87d3bd2d-f991-4cc7-9a95-e279f6307676",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lbV78Ijp7lUrvtOD",
+          "name": "Google Sheets - hravesporeni.cz"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "return [{\n  json: {\n    uzivatel_psal: $json.uzivatel_psal,\n    ai_odpovedela: $json.ai_odpovedela,\n    session: $json.sessionId\n  }\n}];"
+      },
+      "name": "Parse Body",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        -32
+      ],
+      "id": "d61adef4-9afa-4f6f-af95-935a29c2bc87"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "83c0ad99-7d68-48cd-a256-3777e7cb3233",
+      "typeVersion": 1.1,
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -560,
+        -32
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Parse Body": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Parse Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append to Google Sheet": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveExecutionProgress": true,
+    "saveManualExecutions": true
+  },
+  "versionId": "75a4f0a1-122c-4ba6-887f-ab155554807f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8ba1f6382471957faa0b6e84ead5fe6ee62da0902f29ed6504b279df17356e04"
+  },
+  "id": "Yphbl4KsSgWBmMPwsPXW8",
+  "tags": []
+}
